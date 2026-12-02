@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18162a">
+  <title>Applications · Loagma Hiring</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+  <script src="/review-desk.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a href="/" class="brand" aria-label="Loagma Hiring home">
+        <span class="mark" aria-hidden="true"></span>
+        <span>Loagma<small>Hiring workspace</small></span>
+      </a>
+      <nav class="nav" aria-label="Workspace">
+        <button data-view="jobs" class="nav-button"><span class="nav-icon briefcase" aria-hidden="true"></span>Jobs</button>
+        <button data-view="applications" class="nav-button"><span class="nav-icon inbox" aria-hidden="true"></span>Applications</button>
+        <button data-view="review" class="nav-button"><span class="nav-icon review-icon" aria-hidden="true"></span>Review Desk</button>
+        <button data-view="pipeline" class="nav-button"><span class="nav-icon columns" aria-hidden="true"></span>Pipeline</button>
+      </nav>
+      <div class="identity"><span class="initials identity-avatar" aria-hidden="true">LR</span><span>Local recruiter<small>Demo workspace</small></span></div>
+    </aside>
+
+    <main>
+      <div class="breadcrumb"><span>Hiring</span><span aria-hidden="true">/</span><strong id="crumb">Applications</strong></div>
+      <div class="content">
+        <header class="page-header">
+          <div><h1 id="headline">Applications</h1><p id="subhead">Review incoming candidates and manage your hiring pipeline.</p></div>
+          <button class="button secondary" id="export">Export CSV</button>
+        </header>
+        <p id="load-error" class="message error" role="alert" hidden></p>
+        <section id="applications-view" aria-label="Applications">
+          <div class="metrics" id="metrics"></div>
+          <section class="review-entry" id="review-entry" aria-label="Structured review" hidden>
+            <div class="review-entry-mark" aria-hidden="true"><span class="nav-icon review-icon"></span></div>
+            <div><h2>Structured review</h2><p id="review-entry-count"></p></div>
+            <button data-view="review" class="button primary">Open Review Desk</button>
+          </section>
+          <div class="workspace-card">
+            <div class="tabs" id="queue-tabs" aria-label="Application queues"></div>
+            <div class="toolbar">
+              <label class="search"><span aria-hidden="true" class="search-icon"></span><input id="search" type="search" placeholder="Search candidates…" aria-label="Search candidates"><kbd aria-hidden="true">/</kbd></label>
+              <div class="filters">
+                <select id="role-filter" aria-label="Filter by role"></select>
+                <select id="stage-filter" aria-label="Filter by stage"></select>
+                <select id="tag-filter" aria-label="Filter by tag"></select>
+                <button id="reset" class="button text" hidden>Clear</button>
+              </div>
+            </div>
+            <div id="bulk" class="bulk" hidden>
+              <strong id="selected-label"></strong>
+              <select id="bulk-stage" aria-label="Destination stage"></select>
+              <button class="button primary" id="bulk-move">Move selected</button>
+              <button class="button text" id="clear-selection">Clear selection</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th class="check-cell"><input type="checkbox" id="select-page" aria-label="Select this page"></th><th scope="col">Candidate</th><th scope="col">Role</th><th scope="col">Stage</th><th scope="col" id="date-th" aria-sort="descending"><button id="sort" class="sort">Applied <span id="sort-indicator" aria-hidden="true">↓</span></button></th><th scope="col"><span class="sr-only">Open application</span></th></tr></thead>
+                <tbody id="rows"></tbody>
+              </table>
+            </div>
+            <div class="table-footer"><span id="result-count" aria-live="polite"></span><div class="pagination"><button class="button secondary" id="previous">Previous</button><button class="button secondary" id="next">Next</button></div></div>
+          </div>
+        </section>
+        <section id="review-view" aria-label="Review Desk" hidden>
+          <div class="review-shell">
+            <aside class="review-rail">
+              <label for="review-job">Role</label>
+              <select id="review-job"></select>
+              <div id="review-progress"></div>
+              <div class="review-side-counts" id="review-side-counts"></div>
+            </aside>
+            <div class="workspace-card review-main">
+              <div class="tabs" id="review-tabs" aria-label="Review Desk views">
+                <button type="button" data-review-mode="queue">Review queue</button>
+                <button type="button" data-review-mode="compare">Compare scorecards</button>
+              </div>
+              <div class="review-body" id="review-body"></div>
+            </div>
+          </div>
+        </section>
+        <section id="pipeline-view" aria-label="Pipeline" hidden>
+          <div class="view-toolbar"><label for="pipeline-job">Role</label><select id="pipeline-job"></select></div>
+          <div id="board" class="board"></div>
+        </section>
+        <section id="jobs-view" aria-label="Jobs" hidden><div id="job-grid" class="job-grid"></div></section>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="detail" aria-labelledby="detail-name">
+    <div class="drawer-top"><span>Candidate details</span><button type="button" class="icon-button" id="close-detail" aria-label="Close application">×</button></div>
+    <div class="drawer-body">
+      <div class="profile" id="profile"></div>
+      <div class="detail-tabs tabs" id="detail-tabs" aria-label="Candidate detail views">
+        <button data-detail="overview">Overview</button><button data-detail="scorecard">Scorecard</button><button data-detail="notes">Notes <span id="note-count"></span></button><button data-detail="activity">Activity</button>
+      </div>
+      <p id="detail-error" class="message error" role="alert" hidden></p>
+      <div id="detail-content" class="detail-content"></div>
+    </div>
+  </dialog>
+  <div id="toast" role="status" class="toast" hidden></div>
+</body>
+</html>
