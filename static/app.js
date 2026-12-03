@@ -27,6 +27,7 @@ const views = {
   pipeline: ["Pipeline", "See where each candidate stands for a role."],
   jobs: ["Jobs", "Open the application queue or pipeline for each role."],
 };
+const viewStorageKey = "loagma-view";
 const queues = [
   ["all", "All applications", "Total applications"],
   ["new", "New", "Awaiting review"],
@@ -193,6 +194,25 @@ function renderJobs() {
         <button class="button secondary" data-pipeline="${job.id}">Pipeline</button></div>
     </article>`;
   }).join("");
+}
+
+function navigateTo(view) {
+  state.view = view;
+  try {
+    sessionStorage.setItem(viewStorageKey, view);
+  } catch {
+    // Navigation still works when browser storage is blocked.
+  }
+  renderView();
+}
+
+function restoreView() {
+  try {
+    const savedView = sessionStorage.getItem(viewStorageKey);
+    if (Object.hasOwn(views, savedView)) state.view = savedView;
+  } catch {
+    // Use the initial view when browser storage is blocked.
+  }
 }
 
 function renderView() {
@@ -410,10 +430,7 @@ document.addEventListener("click", (event) => {
   const button = event.target.closest("button");
   if (!button || !state.workspace) return;
   const { view, queue, open, job, pipeline, detail, tag } = button.dataset;
-  if (view && views[view]) {
-    state.view = view;
-    renderView();
-  }
+  if (view && Object.hasOwn(views, view)) navigateTo(view);
   if (queue) {
     const group = button.parentElement.id;
     setQueue(queue);
@@ -421,18 +438,16 @@ document.addEventListener("click", (event) => {
   }
   if (open) openApplication(Number(open));
   if (job) {
-    state.view = "applications";
     state.queue = "all";
     state.query = state.stage = state.tag = "";
     $("#search").value = "";
     state.role = job;
     resetPage();
-    renderView();
+    navigateTo("applications");
   }
   if (pipeline) {
-    state.view = "pipeline";
     state.pipelineJob = pipeline;
-    renderView();
+    navigateTo("pipeline");
   }
   if (detail) {
     state.detailTab = detail;
@@ -543,6 +558,7 @@ document.addEventListener("keydown", (event) => {
 });
 
 async function initialize() {
+  restoreView();
   $("#export").disabled = true;
   $("#select-page").disabled = true;
   $("#previous").disabled = true;
